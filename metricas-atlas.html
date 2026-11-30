@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Análisis del video — TikTok Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#E6E0D3;--fg:#0E0D0B;--muted:#6F695D;--a:#F0421C;--m:clamp(18px,3.1vw,46px);--hl:color-mix(in srgb,var(--fg) 18%,transparent);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 .9375rem/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--a);color:#0E0D0B}:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.l{font:500 .6875rem/1.25 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.s{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.022em;line-height:.96}
+.mu{color:var(--muted)}em{font-style:italic}a{color:inherit;text-decoration:none}
+#gl{position:fixed;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+nav{position:fixed;top:0;left:0;right:0;height:60px;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:0 var(--m);color:#E6E0D3;mix-blend-mode:difference;pointer-events:none}
+nav a{pointer-events:auto}nav div{display:flex;gap:clamp(14px,2.2vw,34px)}
+nav .n{font-size:1.5rem;text-transform:none;letter-spacing:-.02em}
+.stage{position:relative;height:200vh;touch-action:pan-y;user-select:none}
+.sk{position:sticky;top:0;height:100vh;overflow:clip;pointer-events:none}
+.u{z-index:0}.o{z-index:2;margin-top:-100vh}
+h1{padding:clamp(62px,9.4vh,94px) var(--m) 0;font-size:100px;line-height:.84;letter-spacing:-.035em;white-space:nowrap}
+.mask{display:block;overflow:clip;padding-bottom:.13em;margin-bottom:-.1em}
+#nm{display:inline-block;transform:translateY(112%);transition:transform 1.3s cubic-bezier(.16,1,.3,1) .2s}
+.go #nm{transform:none}
+.hrow{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--m);padding:clamp(10px,2.2vh,24px) var(--m) 0}
+.lede{grid-column:1/5;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.42;max-width:34em}
+.cnt{grid-column:9/13;text-align:right;display:grid;gap:2px;align-content:start}
+.fd{opacity:0;transform:translateY(14px);transition:opacity .7s .95s,transform .7s .95s}.go .fd{opacity:1;transform:none}
+#st{position:absolute;top:clamp(70px,10.4vh,104px);left:var(--m);right:var(--m);opacity:0}
+#st .s{font-size:clamp(2.1rem,min(5.9vw,9.4vh),5.5rem);line-height:.98;max-width:17.5em;margin-top:.32em}
+#st .w{opacity:.13}
+.pill{position:absolute;bottom:clamp(18px,3vh,30px);background:#0E0D0B;color:#E6E0D3;border-radius:999px;padding:.72em 1em;display:flex;gap:.6em;align-items:center}
+.pill.a{left:var(--m)}.pill.b{right:var(--m)}
+.sec{position:relative;z-index:2;padding:clamp(84px,15vh,150px) var(--m) clamp(40px,7vh,72px)}
+.col{max-width:min(100%,56vw)}
+h2{font-size:clamp(2.5rem,5.4vw,5rem);margin:14px 0 clamp(22px,4vh,40px)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--m);align-items:baseline;border-top:1px solid var(--hl);padding:.56rem 0 .5rem;transition:opacity .35s}
+.r b{font:400 clamp(1.55rem,2.55vw,2.4rem)/1.02 'Instrument Serif',serif;letter-spacing:-.022em;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.lst:hover .r{opacity:.4}.lst .r:hover{opacity:1}.r:hover b{transform:translateX(14px)}
+.lst{border-bottom:1px solid var(--hl)}
+.bl{margin-top:clamp(22px,4vh,38px)}.bl>.l{margin-bottom:8px}
+.br{display:grid;grid-template-columns:minmax(0,11rem) 1fr 3.6rem;gap:12px;align-items:center;padding:.34rem 0}
+.br .l:last-child{text-align:right}
+.tr{height:6px;background:var(--hl)}.tr i{display:block;height:100%;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.in .tr i{transform:scaleX(var(--w))}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}
+.pt{display:grid;grid-template-columns:3rem 1fr;gap:var(--m);border-top:1px solid var(--hl);padding:1rem 0}
+.pt p{font:400 clamp(1.3rem,2.1vw,1.9rem)/1.1 'Instrument Serif',serif;max-width:26em}
+footer{position:relative;z-index:2;padding:18px var(--m) 22px;border-top:1px solid var(--hl);background:var(--bg);margin-top:20vh;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.nogl #gl{display:none}
+@media(max-width:768px){.col{max-width:100%}.lede{grid-column:1/8}.cnt{grid-column:8/13}.br{grid-template-columns:7.5rem 1fr 3.4rem}nav .h{display:none}}
+</style></head><body>
+<nav><a href="#top" class="s n">Análisis del video</a><div><a class="l h" href="#resumen">Resumen</a><a class="l h" href="#audiencia">Audiencia</a><a class="l" href="#lectura">Lectura</a><span class="l">TikTok Studio</span></div></nav>
+<canvas id="gl" aria-hidden="true"></canvas>
+<section class="stage" id="top">
+ <div class="sk u"><h1 class="s"><span class="mask"><span id="nm">Análisis del video</span></span></h1>
+  <div class="hrow fd"><p class="lede">Un video de 100.94 s publicado el 29 nov 2026, visto en cifras: quién llegó, de dónde y cuánto se quedó.</p>
+  <div class="cnt l"><span>(12.3K) vistas</span><span>(60) me gusta</span><span>29 nov 2026</span></div></div>
+  <div id="st"><span class="l">00 — Lo esencial</span><p class="s" id="stt"></p></div></div>
+ <div class="sk o"><span class="pill a l fd">Arrastra el atlas ↔</span><span class="pill b l fd">Scroll ↓</span></div>
+</section>
+<section class="sec" id="resumen"><div class="col">
+ <span class="l mu rv">01 — Resumen</span><h2 class="s rv">Doce mil vistas, <em>seis</em> seguidores nuevos.</h2>
+ <div class="lst rv" id="k1"></div></div></section>
+<section class="sec" id="audiencia"><div class="col">
+ <span class="l mu rv">02 — Audiencia</span><h2 class="s rv">Quién lo vio, <em>y desde dónde.</em></h2>
+ <div class="bl rv"><span class="l mu">Ubicaciones</span><div id="b1"></div></div>
+ <div class="bl rv"><span class="l mu">Edad</span><div id="b2"></div></div>
+ <div class="bl rv"><span class="l mu">Sexo</span><div id="b3"></div></div>
+ <div class="bl rv"><span class="l mu">Tipo de espectador</span><div id="b4"></div></div></div></section>
+<section class="sec" id="participacion"><div class="col">
+ <span class="l mu rv">03 — Participación</span><h2 class="s rv">Los likes llegan <em>al segundo cero.</em></h2>
+ <div class="lst rv"><div class="r"><span class="l">Pico de me gusta</span><b>0:00</b></div><div class="r"><span class="l">Segundo pico · “tu olfato puede volverse muchísimo”</span><b>0:16 · 5%</b></div><div class="r"><span class="l">Comentarios · compartidos · guardados</span><b>1 · 4 · 2</b></div><div class="r"><span class="l">Palabras más comunes</span><b class="mu">aún no listas</b></div></div></div></section>
+<section class="sec" id="lectura"><div class="col">
+ <span class="l mu rv">04 — Lectura</span><h2 class="s rv">Lo que dicen <em>los números.</em></h2>
+ <div class="rv"><div class="pt"><span class="l">01</span><p>El alcance es casi todo pagado: 11.6K de las 12.3K vistas vienen de la promoción (94 %).</p></div>
+ <div class="pt"><span class="l">02</span><p>La retención es el problema: 6.0 s de 100.94 s y solo 0.46 % lo vio completo. El gancho no sostiene un video tan largo.</p></div>
+ <div class="pt"><span class="l">03</span><p>Público joven y femenino: 70 % entre 18 y 34 años, 71 % mujeres, 0 % seguidores. Bolivia y República Dominicana lideran; Colombia es 6.3 %.</p></div>
+ <div class="pt"><span class="l">04</span><p>Conversión baja: 60 me gusta son 0.49 % de las vistas, y 6 seguidores nuevos. Probar un video más corto con el momento del segundo 16 al inicio.</p></div></div></div></section>
+<footer class="l"><span>Fuente: TikTok Studio</span><span class="mu">Publicado el 29 nov 2026, 11:50 · total de espectadores aún procesando</span><a href="#top">Volver arriba ↑</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),cl=v=>Math.min(1,Math.max(0,v)),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---- contenido
+const row=(a,b)=>`<div class="r"><span class="l">${a}</span><b>${b}</b></div>`;
+$('#k1').innerHTML=[["Visualizaciones","12.3K"],["Tiempo total de visualización","18 h 26 min 47 s"],["Tiempo promedio de visualización","6.0 s"],["Vio el video completo","0.46 %"],["Nuevos seguidores","6"],["Me gusta · comentarios · compartidos · guardados","60 · 1 · 4 · 2"],["Solo promoción: vistas · seguidores","11.6K · 2"]].map(x=>row(...x)).join("");
+const bars=(id,d,mx)=>$(id).innerHTML=d.map(([n,v])=>`<div class="br"><span class="l">${n}</span><div class="tr"><i style="--w:${v/mx}"></i></div><span class="l">${v}%</span></div>`).join("");
+bars('#b1',[["Bolivia",18.8],["Rep. Dominicana",16.3],["Venezuela",11.8],["Paraguay",9.7],["Ecuador",7.8],["Guatemala",6.6],["Colombia",6.3],["Argentina",5.5],["Perú",4.2],["México",2.9],["Otras",10.1]],20);
+bars('#b2',[["18 – 24",35],["25 – 34",35],["35 – 44",14],["45 – 54",8],["55+",8]],40);
+bars('#b3',[["Mujer",71],["Hombre",28],["Otro",1]],80);
+bars('#b4',[["No te siguen",100],["Seguidores",0]],100);
+$('#stt').innerHTML='12.3K personas vieron el video. Casi todas llegaron por la promoción y se quedaron <em>seis segundos.</em>'.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+const W=[...document.querySelectorAll('#stt .w')];
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add('in'),io.unobserve(x.target))),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+function fit(){const e=$('#nm');e.style.fontSize='100px';const w=e.getBoundingClientRect().width;if(w)e.style.fontSize=Math.min(innerHeight*.34,100*e.parentElement.clientWidth/w)+'px'}
+addEventListener('resize',fit);
+// ---- atlas: 48 placas con las métricas
+const C=[["#E4D6C2","#11100E","#F0421C"],["#1B2A6B","#E9E2D0","#9CC4E4"],["#11100E","#F3EFE6","#F2C230"],["#D9A21B","#2A1B0A","#B5541D"],["#F3EFE6","#11100E","#1E4D3A"],["#F0421C","#11100E","#F3EFE6"],["#F2B8B0","#3B1F1A","#1E4D3A"],["#15171C","#F3EFE6","#B9A8E0"],["#1E4D3A","#F3EFE6","#F2C230"],["#F3EFE6","#11100E","#1F3FD8"],["#C9D3D6","#1A2226","#5A7A8A"],["#F2C230","#11100E","#F0421C"],["#9CC4E4","#10233A","#1F3FD8"],["#1F3FD8","#F3EFE6","#9CC4E4"],["#B9A8E0","#1D1338","#F3EFE6"],["#A9B8A0","#1C2A1E","#1E4D3A"]];
+const D=[["12.3K","Visualizaciones","vistas totales"],["60","Me gusta","0.49 % de las vistas"],["1","Comentarios","en total"],["4","Compartidos","en total"],["2","Guardados","en total"],["6","Nuevos seguidores","2 por promoción"],["18 h","Tiempo total","26 min 47 s"],["6.0 s","Promedio","de 100.94 s"],["0.46%","Vio completo","el video entero"],["100 s","Duración","100.94 s"],["71%","Mujeres","28 % hombres"],["35%","18 – 24 años","igual que 25 – 34"],["18.8%","Bolivia","1.º en ubicaciones"],["16.3%","Rep. Dominicana","2.º en ubicaciones"],["100%","No seguidores","0 % seguidores"],["11.6K","Promoción","94 % de las vistas"]];
+function paint(x,n,X,Y){const w=256,h=320,p=n/3|0,v=n%3,[g,k,o]=C[p],[val,lab,sub]=D[p];x.save();x.translate(X,Y);x.beginPath();x.rect(0,0,w,h);x.clip();x.fillStyle=g;x.fillRect(0,0,w,h);
+ if(v==0){x.fillStyle=o;x.beginPath();x.arc(w*.72,h*.3,70,0,7);x.fill()}
+ else if(v==1)[1,.7,.42,.18].forEach((s,i)=>{x.fillStyle=i%2?g:o;x.beginPath();x.arc(w/2,h*.32,78*s,0,7);x.fill()});
+ else{x.fillStyle=o;for(let i=0;i<6;i++)x.fillRect(24+i*40,0,6+i*3,h*.55)}
+ x.fillStyle=k;x.font='500 10px "Geist Mono"';if('letterSpacing' in x)x.letterSpacing='1px';x.textBaseline='alphabetic';
+ x.fillText('NO. '+String(p+1).padStart(2,'0'),18,26);x.textAlign='right';x.fillText('0'+(v+1)+'/03',w-18,26);x.textAlign='left';
+ let f=96;x.font=(v==2?'italic ':'')+f+'px "Instrument Serif"';if('letterSpacing' in x)x.letterSpacing='-2px';f*=Math.min(1,w*.84/x.measureText(val).width);x.font=(v==2?'italic ':'')+f+'px "Instrument Serif"';x.fillText(val,18,h-66);
+ x.font='500 10px "Geist Mono"';if('letterSpacing' in x)x.letterSpacing='1px';x.fillText(lab.toUpperCase(),18,h-40);x.globalAlpha=.65;x.fillText(sub.toUpperCase(),18,h-24);x.globalAlpha=1;
+ const q=x.createRadialGradient(w/2,h/2,40,w/2,h/2,200);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.13)');x.fillStyle=q;x.fillRect(0,0,w,h);x.restore()}
+// ---- globo (envoltura azimutal del plano de placas)
+const CZ=12,PX=1.22,PY=1.47,NC=18,NR=12,rad=d=>d*Math.PI/180,mod=(n,m)=>(n%m+m)%m,io3=t=>t*t*(3-2*t);
+const PLANE=`uniform vec2 uOff;uniform float uK,uDeal;const vec2 PI_=vec2(1.22,1.47),FD=vec2(18.,12.);
+vec3 globe(vec2 q,float lift,out vec3 n){float r=max(length(q),1e-5),a=r*uK;vec2 d=q/r;n=vec3(d*sin(a),cos(a));return vec3(d*sin(a),cos(a)-1.)/uK+n*lift;}
+vec2 tile(vec2 cell,out float id){vec2 sp=FD*PI_;float ry=cell.y*PI_.y-uOff.y;float wy=floor(ry/sp.y+.5);float J=cell.y-wy*FD.y;float rx=cell.x*PI_.x+mod(J,2.)*.5*PI_.x-uOff.x;float wx=floor(rx/sp.x+.5);float I=cell.x-wx*FD.x;id=mod(I+7.*J,48.);return vec2(rx-wx*sp.x,ry-wy*sp.y);}`;
+const PAP=`uniform vec3 uDay,uNight,uRD,uRN,uKey;uniform float uTheme;
+vec3 paper(vec3 n,vec3 v){float nt=smoothstep(-.4,.4,uTheme*2.8-1.4+n.x*.9);float lit=.8+.2*smoothstep(-.3,.9,dot(n,uKey));vec3 c=mix(uDay,uNight,nt)*lit;float rim=pow(1.-max(dot(n,v),0.),3.);return mix(c,mix(uRD,uRN,nt),rim*.6);}`;
+const GV=PLANE+`varying vec3 vN,vW;void main(){vec3 n;vec3 p=globe(position.xy,0.,n);vec4 w=modelMatrix*vec4(p,1.);vN=mat3(modelMatrix)*n;vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const GF=PAP+`varying vec3 vN,vW;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);vec3 c=paper(n,v);c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*.016;gl_FragColor=vec4(c,1.);}`;
+const TV=PLANE+`attribute vec2 aCell;varying vec2 vUv;varying float vId;varying vec3 vN,vW;void main(){float id;vec2 c=tile(aCell,id);float t=clamp(uDeal*2.6-length(c)*.1,0.,1.);t=t*t*(3.-2.*t);vec3 n;vec3 p=globe(c+position.xy*t,.012+(1.-t)*.9,n);vec4 w=modelMatrix*vec4(p,1.);vUv=uv;vId=id;vN=mat3(modelMatrix)*n;vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const TF=PAP+`uniform sampler2D uAt;uniform vec3 uBack;uniform vec2 uVel;varying vec2 vUv;varying float vId;varying vec3 vN,vW;
+vec3 pl(float id,vec2 s){s=clamp(s,.006,.994);return texture2D(uAt,vec2(mod(id,8.)+s.x,5.-floor(id/8.)+s.y)/vec2(8.,6.)).rgb;}
+void main(){float id=floor(vId+.5);vec2 ca=uVel*.0011;vec3 c=vec3(pl(id,vUv+ca).r,pl(id,vUv).g,pl(id,vUv-ca).b);vec3 n=normalize(vN),v=normalize(cameraPosition-vW);vec3 pp=paper(n,v);
+c*=.85+.19*smoothstep(-.3,.9,dot(n,uKey));c+=pow(max(dot(reflect(-uBack,n),v),0.),14.)*.2;float e=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y)*1.25);c*=1.-.1*(1.-smoothstep(0.,.012,e));
+c=mix(c,pp,pow(1.-max(dot(n,v),0.),2.5)*.7);gl_FragColor=vec4(c,1.);}`;
+function limb(side,R,al,ndc,ga,th,as){const a=rad(al),dc=R/Math.sin(a);if(side=='top'){const b=a-Math.atan(ndc*th),ps=b+rad(ga);return{rx:-ps,ry:0,x:0,y:-dc*Math.sin(b)+R*Math.sin(ps),z:CZ-dc*Math.cos(b)+R*Math.cos(ps),k:1/R}}
+ const b=a+Math.atan(ndc*th*as),ps=b+rad(ga);return{rx:0,ry:-ps,x:dc*Math.sin(b)-R*Math.sin(ps),y:0,z:CZ-dc*Math.cos(b)+R*Math.cos(ps),k:1/R}}
+function poses(as){const tall=as<.8,fov=tall?50:32,th=Math.tan(rad(fov/2)),R=tall?21:15,top=(n,r=R)=>limb('top',r,52,n,25,th,as);
+ return{fov,T0:top(-1.25,R*.8),T:top(tall?-.1:.12),I:tall?top(-.9):limb('left',14,50,.14,25,th,as)}}
+const mx=(a,b,t)=>{const o={};for(const k in a)o[k]=a[k]+(b[k]-a[k])*t;return o};
+const DAY=[230,224,211],NIGHT=[11,10,9],FD=[14,13,11],FN=[233,228,216],MD=[111,105,93],MN=[140,134,122];
+const rgb=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`;
+async function boot(){
+ let R;try{R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){document.body.classList.add('nogl','go');fit();return}
+ await Promise.race([Promise.all(['96px "Instrument Serif"','italic 96px "Instrument Serif"','500 10px "Geist Mono"','400 16px Geist'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]);
+ fit();
+ const cv=document.createElement('canvas');cv.width=2048;cv.height=1920;const cx=cv.getContext('2d');
+ for(let n=0;n<48;n++){paint(cx,n,(n%8)*256,(n/8|0)*320);if(n%12==11)await new Promise(r=>setTimeout(r));}
+ R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+ const cam=new THREE.PerspectiveCamera(32,1,.1,120),scene=new THREE.Scene(),grp=new THREE.Group();cam.position.z=CZ;scene.add(grp);
+ const tex=new THREE.CanvasTexture(cv);tex.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
+ const c3=h=>{const c=new THREE.Color(h);return new THREE.Vector3(c.r,c.g,c.b)};
+ const U={uOff:{value:new THREE.Vector2()},uK:{value:1/15},uDeal:{value:0},uDay:{value:c3('#F4F0E8')},uNight:{value:c3('#181613')},uRD:{value:c3('#CDC6B6')},uRN:{value:c3('#5E584D')},uKey:{value:new THREE.Vector3(-.45,.75,.5).normalize()},uBack:{value:new THREE.Vector3(-.17,.78,-.6).normalize()},uTheme:{value:0},uAt:{value:tex},uVel:{value:new THREE.Vector2()}};
+ const cells=new Float32Array(NC*NR*2);for(let j=0,n=0;j<NR;j++)for(let i=0;i<NC;i++){cells[n++]=i-NC/2;cells[n++]=j-NR/2}
+ const g=new THREE.InstancedBufferGeometry();g.copy(new THREE.PlaneGeometry(1,1.25,4,5));g.setAttribute('aCell',new THREE.InstancedBufferAttribute(cells,2));g.instanceCount=NC*NR;
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(46,46,84,84),new THREE.ShaderMaterial({uniforms:U,vertexShader:GV,fragmentShader:GF}));
+ const tiles=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:TV,fragmentShader:TF}));
+ [ground,tiles].forEach(m=>{m.frustumCulled=false;grp.add(m)});
+ let P,as,t0=null,last=performance.now(),fr=0,ly=-1;
+ const size=()=>{R.setSize(innerWidth,innerHeight,false);as=innerWidth/innerHeight;P=poses(as);cam.aspect=as;cam.fov=P.fov;cam.updateProjectionMatrix();fr=0};size();addEventListener('resize',size);
+ const u={x:0,y:0},ut={x:0,y:0},fl={x:0,y:0},m={x:0,y:0,px:0,py:0},st={bend:0,vx:0,vy:0,px:null,py:0};let drag=null;
+ addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),vx:0,vy:0};fl.x=fl.y=0});
+ addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){m.x=e.clientX/innerWidth*2-1;m.y=1-e.clientY/innerHeight*2}
+  if(!drag||drag.id!=e.pointerId||RM)return;const now=performance.now(),dt=Math.max(8,now-drag.t)/1000,dx=-(e.clientX-drag.x)*.011,dy=(e.clientY-drag.y)*.011;
+  ut.x+=dx;ut.y+=dy;drag.vx+=(dx/dt-drag.vx)*.5;drag.vy+=(dy/dt-drag.vy)*.5;drag.x=e.clientX;drag.y=e.clientY;drag.t=now});
+ const up=e=>{if(drag&&performance.now()-drag.t<120){const c=v=>Math.max(-22,Math.min(22,v));fl.x=c(drag.vx);fl.y=c(drag.vy)}drag=null};addEventListener('pointerup',up);addEventListener('pointercancel',()=>drag=null);
+ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,Math.max(.001,(now-last)/1000));last=now;
+  const y=scrollY,vh=innerHeight;if(RM&&fr>4&&y==ly)return;ly=y;
+  if(t0===null&&fr>=8){t0=now;document.body.classList.add('go')}
+  const el=t0===null?0:(now-t0)/1000,intro=RM?1:1-Math.pow(1-cl(el/1.9),3),deal=RM?1:cl(el/1.3),T=RM?0:now/1000;
+  const hero=cl(y/vh),toI=io3(cl((y-vh)/(.9*vh))),th=io3(cl((cl((y-vh)/(.9*vh))-.05)/.55));
+  // hero: nombre sale, enunciado aparece, palabras se encienden
+  const nm=cl((hero-.02)/.2);$('#nm').style.transform=el<.2&&!document.body.classList.contains('go')?'':`translateY(${-116*nm*nm}%)`;
+  $('.hrow').style.opacity=document.body.classList.contains('go')?1-cl((hero-.02)/.12):0;$('#st').style.opacity=cl((hero-.19)/.05);
+  const wp=cl((hero-.24)/.63)*W.length;W.forEach((w,i)=>w.style.opacity=.13+.87*cl(wp-i*.8));
+  const root=document.documentElement.style;root.setProperty('--bg',rgb(DAY,NIGHT,th));root.setProperty('--fg',rgb(FD,FN,th));root.setProperty('--muted',rgb(MD,MN,th));
+  // offset del plano: scroll + auto-giro + arrastre + deriva
+  if(!drag){const f=Math.exp(-3.2*dt);ut.x+=fl.x*dt;ut.y+=fl.y*dt;fl.x*=f;fl.y*=f}
+  const fo=1-Math.exp(-12*dt);u.x+=(ut.x-u.x)*fo;u.y+=(ut.y-u.y)*fo;
+  const pf=1-Math.exp(-4*dt);m.px+=(m.x-m.px)*pf;m.py+=(m.y-m.py)*pf;
+  const ox=u.x+T*.2+y/vh*.5+m.px*.9,oy=u.y+7.35*hero+Math.max(0,y/vh-1)*1.6+T*.35-(1-intro)*5+m.py*.5;
+  if(st.px===null){st.px=ox;st.py=oy}
+  const vf=1-Math.exp(-10*dt);st.vx+=((ox-st.px)/dt-st.vx)*vf;st.vy+=((oy-st.py)/dt-st.vy)*vf;st.px=ox;st.py=oy;
+  const sp=Math.hypot(st.vx,st.vy),want=Math.min(.05,sp*.0045);st.bend+=(want-st.bend)*(1-Math.exp(-(want>st.bend?9:2.5)*dt));
+  let pose=mx(P.T0,P.T,intro);pose=mx(pose,P.I,toI);
+  grp.position.set(pose.x,pose.y,pose.z);grp.rotation.set(pose.rx-m.py*.012,pose.ry+m.px*.02,0);
+  const wx=48*PX,wy=48*PY;U.uOff.value.set(mod(ox,wx),mod(oy,wy));U.uK.value=pose.k+st.bend;U.uDeal.value=deal;U.uTheme.value=th;
+  const vl=Math.min(1,14/Math.max(sp,1e-3));U.uVel.value.set(st.vx*vl,st.vy*vl);
+  R.render(scene,cam);fr++}
+ requestAnimationFrame(frame);
+}
+boot();
+</script></body></html>
